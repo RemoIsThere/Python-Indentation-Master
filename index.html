@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Indentation Master</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .explanation {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .question-container {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .difficulty {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .easy { background: #d4edda; color: #155724; }
+        .medium { background: #fff3cd; color: #856404; }
+        .hard { background: #f8d7da; color: #721c24; }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            line-height: 1.6;
+            margin: 15px 0;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .code-block .keyword { color: #c678dd; }
+        .code-block .function { color: #61afef; }
+        .code-block .string { color: #98c379; }
+        .code-block .comment { color: #5c6370; font-style: italic; }
+        .code-block .number { color: #d19a66; }
+
+        .options {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .feedback h4 {
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .result-modal.show {
+            display: flex;
+        }
+
+        .result-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .result-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .result-content p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .tip-box strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐍 Python Indentation Master</h1>
+            <p>Master the art of Python indentation through interactive challenges</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="score">0</div>
+                <div class="stat-label">Score</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="current">1</div>
+                <div class="stat-label">Question</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="total">10</div>
+                <div class="stat-label">Total</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>📚 Understanding Python Indentation</h3>
+                <ul>
+                    <li><strong>4 spaces</strong> is the standard indentation (PEP 8 style guide)</li>
+                    <li>Indentation defines code blocks (no curly braces like in C/Java)</li>
+                    <li>All statements in a block must have the same indentation</li>
+                    <li>Mixing tabs and spaces causes errors</li>
+                    <li>Functions, loops, conditionals, and classes require indentation</li>
+                </ul>
+            </div>
+
+            <div id="questionContainer"></div>
+
+            <div class="button-group">
+                <button class="btn" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
+                <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <h2>🎉 Quiz Complete!</h2>
+            <p>Your Score: <strong id="finalScore"></strong></p>
+            <p id="performance"></p>
+            <button class="btn" onclick="restartQuiz()" style="margin-top: 20px;">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                number: 1,
+                difficulty: 'easy',
+                question: 'What is the correct indentation for the print statement inside this if block?',
+                code: `<span class="keyword">if</span> x > <span class="number">5</span>:
+    <span class="comment"># How many spaces should the print be indented?</span>`,
+                options: [
+                    'No indentation (0 spaces)',
+                    '2 spaces',
+                    '4 spaces',
+                    '8 spaces'
+                ],
+                correct: 2,
+                explanation: 'Python uses 4 spaces as the standard indentation level according to PEP 8. All code inside an if block must be indented by 4 spaces.'
+            },
+            {
+                number: 2,
+                difficulty: 'easy',
+                question: 'Which code block is correctly indented?',
+                code: '',
+                options: [
+                    `def greet():\nprint("Hello")`,
+                    `def greet():\n    print("Hello")`,
+                    `def greet():\n  print("Hello")`,
+                    `def greet():\n        print("Hello")`
+                ],
+                correct: 1,
+                explanation: 'Functions require 4 spaces of indentation for their body. Option B correctly uses 4 spaces after the function definition.'
+            },
+            {
+                number: 3,
+                difficulty: 'medium',
+                question: 'What is wrong with this code snippet?',
+                code: `<span class="keyword">def</span> <span class="function">calculate</span>(x):
+    result = x * <span class="number">2</span>
+      <span class="keyword">return</span> result`,
+                options: [
+                    'Nothing is wrong',
+                    'The return statement has incorrect indentation (6 spaces instead of 4)',
+                    'The function definition is wrong',
+                    'The result line needs more indentation'
+                ],
+                correct: 1,
+                explanation: 'The return statement is indented by 6 spaces while the result line is indented by 4 spaces. All statements at the same block level must have the same indentation.'
+            },
+            {
+                number: 4,
+                difficulty: 'medium',
+                question: 'How should the nested if statement be indented?',
+                code: `<span class="keyword">if</span> temperature > <span class="number">30</span>:
+    <span class="function">print</span>(<span class="string">"It's hot"</span>)
+    <span class="comment"># Nested if goes here</span>
+    <span class="keyword">if</span> temperature > <span class="number">40</span>:`,
+                options: [
+                    'No additional indentation (4 spaces from margin)',
+                    '8 spaces from margin',
+                    '6 spaces from margin',
+                    '12 spaces from margin'
+                ],
+                correct: 1,
+                explanation: 'Nested if statements need to be indented one level deeper. The outer if content is at 4 spaces, so the nested if and its content should be at 8 spaces (4 + 4).'
+            },
+            {
+                number: 5,
+                difficulty: 'hard',
+                question: 'Identify the correctly indented for loop with nested if:',
+                code: '',
+                options: [
+                    `for i in range(5):\n    if i % 2 == 0:\n    print(i)`,
+                    `for i in range(5):\n    if i % 2 == 0:\n        print(i)`,
+                    `for i in range(5):\nif i % 2 == 0:\n    print(i)`,
+                    `for i in range(5):\n  if i % 2 == 0:\n    print(i)`
+                ],
+                correct: 1,
+                explanation: 'The for loop body needs 4 spaces, the nested if needs 4 spaces (total 4 from margin), and the print inside the if needs 8 spaces (4 + 4). Option B is correct.'
+            },
+            {
+                number: 6,
+                difficulty: 'hard',
+                question: 'What is the indentation level for line 4 in this try-except block?',
+                code: `<span class="keyword">try</span>:
+    result = <span class="number">10</span> / <span class="number">0</span>
+<span class="keyword">except</span> ZeroDivisionError:
+    <span class="comment"># This line needs proper indentation</span>
+    <span class="function">print</span>(<span class="string">"Cannot divide by zero"</span>)`,
+                options: [
+                    '0 spaces (no indentation)',
+                    '2 spaces',
+                    '4 spaces',
+                    '8 spaces'
+                ],
+                correct: 2,
+                explanation: 'The print statement is inside the except block, so it needs 4 spaces of indentation. The except keyword itself is at the same level as try (0 spaces).'
+            },
+            {
+                number: 7,
+                difficulty: 'medium',
+                question: 'How should the else clause be indented in relation to the if?',
+                code: `<span class="keyword">if</span> score >= <span class="number">60</span>:
+    <span class="function">print</span>(<span class="string">"Pass"</span>)
+<span class="comment"># Where should else go?</span>`,
+                options: [
+                    'else should be at 4 spaces',
+                    'else should be at 0 spaces (same level as if)',
+                    'else should be at 2 spaces',
+                    'else should be at 8 spaces'
+                ],
+                correct: 1,
+                explanation: 'The else keyword must be at the same indentation level as its corresponding if statement (0 spaces in this case). Only the code inside else should be indented.'
+            },
+            {
+                number: 8,
+                difficulty: 'hard',
+                question: 'What is wrong with this class definition?',
+                code: `<span class="keyword">class</span> Student:
+    <span class="keyword">def</span> __init__(<span class="keyword">self</span>, name):
+        <span class="keyword">self</span>.name = name
+    
+    <span class="keyword">def</span> greet(<span class="keyword">self</span>):
+    <span class="function">print</span>(<span class="string">f"Hello, I'm {<span class="keyword">self</span>.name}"</span>)`,
+                options: [
+                    'Nothing is wrong',
+                    'The greet method body needs to be indented by 8 spaces, not 4',
+                    'The __init__ method is incorrectly indented',
+                    'The class definition needs indentation'
+                ],
+                correct: 1,
+                explanation: 'The print statement inside the greet method is at 4 spaces, but it should be at 8 spaces (4 for being in the class + 4 for being in the method).'
+            },
+            {
+                number: 9,
+                difficulty: 'hard',
+                question: 'How many spaces should be used for the second print in this while loop?',
+                code: `<span class="keyword">while</span> count < <span class="number">10</span>:
+    <span class="function">print</span>(<span class="string">"Inside loop"</span>)
+    count += <span class="number">1</span>
+<span class="comment"># This print is outside the loop</span>
+<span class="function">print</span>(<span class="string">"Loop ended"</span>)`,
+                options: [
+                    '4 spaces (inside the loop)',
+                    '0 spaces (outside the loop)',
+                    '8 spaces',
+                    '2 spaces'
+                ],
+                correct: 1,
+                explanation: 'The second print statement is outside the while loop (as indicated by the comment), so it should have 0 spaces of indentation to be at the same level as the while statement.'
+            },
+            {
+                number: 10,
+                difficulty: 'hard',
+                question: 'Identify the correctly indented list comprehension with condition:',
+                code: '',
+                options: [
+                    `numbers = [x for x in range(10)\nif x % 2 == 0]`,
+                    `numbers = [x for x in range(10)\n    if x % 2 == 0]`,
+                    `numbers = [x for x in range(10)\n           if x % 2 == 0]`,
+                    `numbers = [x for x in range(10) if x % 2 == 0]`
+                ],
+                correct: 3,
+                explanation: 'List comprehensions are typically written on a single line when possible. If broken across lines for readability, the continuation should align with the opening bracket. However, option D keeps it simple and readable on one line, which is the preferred style.'
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = null;
+
+        function displayQuestion() {
+            const q = questions[currentQuestion];
+            const container = document.getElementById('questionContainer');
+            
+            let optionsHTML = '';
+            q.options.forEach((option, index) => {
+                const isCode = option.includes('\n');
+                const displayText = isCode ? `<pre style="margin: 0; font-family: 'Courier New', monospace;">${option}</pre>` : option;
+                optionsHTML += `
+                    <label class="option" onclick="selectOption(${index})">
+                        <input type="radio" name="answer" value="${index}">
+                        ${displayText}
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="question-container">
+                    <div class="question-header">
+                        <div class="question-number">Question ${q.number}</div>
+                        <div class="difficulty ${q.difficulty}">${q.difficulty.toUpperCase()}</div>
+                    </div>
+                    <p style="font-size: 1.1em; margin-bottom: 15px;"><strong>${q.question}</strong></p>
+                    ${q.code ? `<div class="code-block">${q.code}</div>` : ''}
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                </div>
+            `;
+
+            document.getElementById('current').textContent = currentQuestion + 1;
+            document.getElementById('checkBtn').style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'none';
+            selectedAnswer = null;
+        }
+
+        function selectOption(index) {
+            selectedAnswer = index;
+            document.querySelectorAll('.option').forEach((opt, i) => {
+                opt.classList.remove('correct', 'incorrect');
+                if (i === index) {
+                    opt.querySelector('input').checked = true;
+                }
+            });
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null) {
+                alert('Please select an answer!');
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            const feedback = document.getElementById('feedback');
+            const options = document.querySelectorAll('.option');
+
+            options[q.correct].classList.add('correct');
+            
+            if (selectedAnswer === q.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+                feedback.className = 'feedback correct show';
+                feedback.innerHTML = `<h4>✅ Correct!</h4><p>${q.explanation}</p>`;
+            } else {
+                options[selectedAnswer].classList.add('incorrect');
+                feedback.className = 'feedback incorrect show';
+                feedback.innerHTML = `<h4>❌ Incorrect</h4><p>${q.explanation}</p>`;
+            }
+
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= questions.length) {
+                showResults();
+            } else {
+                displayQuestion();
+            }
+        }
+
+        function showResults() {
+            const modal = document.getElementById('resultModal');
+            const finalScore = document.getElementById('finalScore');
+            const performance = document.getElementById('performance');
+            
+            finalScore.textContent = `${score} / ${questions.length}`;
+            
+            const percentage = (score / questions.length) * 100;
+            let message = '';
+            
+            if (percentage === 100) {
+                message = '🎖️ Perfect! You are a Python Indentation Master!';
+            } else if (percentage >= 80) {
+                message = '🌟 Excellent work! You have a strong grasp of indentation!';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! Keep practicing to master indentation!';
+            } else {
+                message = '📚 Keep learning! Review the concepts and try again!';
+            }
+            
+            performance.textContent = message;
+            modal.classList.add('show');
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = null;
+            document.getElementById('score').textContent = score;
+            document.getElementById('resultModal').classList.remove('show');
+            displayQuestion();
+        }
+
+        // Initialize
+        displayQuestion();
+    </script>
+</body>
+</html>
